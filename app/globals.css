@@ -1,0 +1,58 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 평택 브랜드 — 포스터의 보라 계열을 공공 신뢰 톤으로 정제 */
+  --color-brand-50:  #f4f2fb;
+  --color-brand-100: #e8e3f6;
+  --color-brand-200: #d2c7ee;
+  --color-brand-300: #b3a2e1;
+  --color-brand-400: #9279d2;
+  --color-brand-500: #7656c1;
+  --color-brand-600: #6244a8;
+  --color-brand-700: #503789;
+  --color-brand-800: #41306e;
+  --color-brand-900: #372b59;
+
+  /* 포스터의 연두 계열 — 긍정/반영/CTA */
+  --color-accent-300: #bef264;
+  --color-accent-400: #a3e635;
+  --color-accent-500: #84cc16;
+  --color-accent-600: #65a30d;
+
+  --color-ink: #1d1a2e;
+}
+
+:root {
+  --bg: #f6f6fb;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #ddd0f7; color: #2a2150; }
+
+/* 카드 공통 — 컴포넌트에서 className="card" 로 재사용 */
+@utility card {
+  background: #ffffff;
+  border: 1px solid #ececf3;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(31, 27, 58, 0.04), 0 8px 24px -12px rgba(31, 27, 58, 0.10);
+}
+
+/* 숫자 강조용 등폭 느낌 */
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* 가는 스크롤바 */
+* { scrollbar-width: thin; scrollbar-color: #cdc7e0 transparent; }
+*::-webkit-scrollbar { height: 8px; width: 8px; }
+*::-webkit-scrollbar-thumb { background: #cdc7e0; border-radius: 999px; }
