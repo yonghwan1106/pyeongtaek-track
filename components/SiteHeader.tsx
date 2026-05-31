@@ -19,7 +19,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-brand-100/80 bg-white/85 backdrop-blur-md">
       <div className="h-1 w-full bg-gradient-to-r from-brand-600 via-brand-400 to-accent-500" />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="group flex items-center gap-2.5">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shadow-brand-600/30 transition group-hover:bg-brand-700">
             <Landmark size={18} strokeWidth={2.2} />
           </span>
@@ -33,7 +33,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 overflow-x-auto">
+        <nav className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto">
           {NAV.map((n) => (
             <Link
               key={n.href}

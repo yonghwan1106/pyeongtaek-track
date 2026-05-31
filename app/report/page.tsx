@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PROPOSALS, TOTAL_BACKLOG } from "@/lib/proposals";
 import {
   byField,
@@ -8,6 +9,7 @@ import {
   linkedCount,
   won,
 } from "@/lib/format";
+import { visualAssets } from "@/lib/visualAssets";
 import { HBar } from "@/components/Charts";
 import { FieldBadge, StatusBadge } from "@/components/ui";
 import { FileText } from "lucide-react";
@@ -21,23 +23,38 @@ export default function ReportPage() {
   const unmet = PROPOSALS.filter((p) => p.status === "미반영" || p.status === "장기검토");
   const reasonOf = (s: string) =>
     s === "미반영" ? "부지·예산 한계 또는 시 권한 외 사항" : "중장기 과제로 분류, 차기 분기 재검토";
+  const reportCover = visualAssets.quarterlyReportCover;
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-10">
       {/* 표지 */}
       <div className="card overflow-hidden">
         <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-7 py-9 text-white">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-            <FileText size={13} /> 분기 정책보고서
-          </span>
-          <h1 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">
-            2026년 2분기 시민제안 정책보고서
-          </h1>
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-brand-100">
-            ‘의회에 바란다’에 접수된 시민 제안을 분야·처리결과·의정연계로 집계한 분기 공개 보고서
-            예시입니다. 실제 운영 시 매 분기 의회 홈페이지에 발간되어 의정활동의 근거자료로
-            활용됩니다.
-          </p>
+          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                <FileText size={13} /> 분기 정책보고서
+              </span>
+              <h1 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">
+                2026년 2분기 시민제안 정책보고서
+              </h1>
+              <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-brand-100">
+                ‘의회에 바란다’에 접수된 시민 제안을 분야·처리결과·의정연계로 집계한 분기 공개 보고서
+                예시입니다. 실제 운영 시 매 분기 의회 홈페이지에 발간되어 의정활동의 근거자료로
+                활용됩니다.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-white/20 shadow-2xl shadow-brand-900/20">
+              <Image
+                src={reportCover.src}
+                alt={reportCover.alt}
+                width={reportCover.width}
+                height={reportCover.height}
+                sizes="(max-width: 1024px) 100vw, 450px"
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
         </div>
         <div className="grid grid-cols-2 divide-x divide-slate-100 border-t border-slate-100 sm:grid-cols-4">
           {[

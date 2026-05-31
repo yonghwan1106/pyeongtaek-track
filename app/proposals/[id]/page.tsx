@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { PROPOSALS, STAGES, stageIndex } from "@/lib/proposals";
 import type { TimelineStep } from "@/lib/proposals";
 import { stageColorOf, linkLabel } from "@/lib/format";
-import { FieldBadge, StatusBadge, LinkChip, OriginTag } from "@/components/ui";
+import { visualAssets } from "@/lib/visualAssets";
+import { FieldBadge, StatusBadge, OriginTag } from "@/components/ui";
 import { ArrowLeft, Eye, MapPin, CalendarDays, CheckCircle2, Circle } from "lucide-react";
 
 export function generateStaticParams() {
@@ -20,6 +22,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const timeline: TimelineStep[] =
     p.timeline ??
     STAGES.slice(0, cur + 1).map((s) => ({ stage: s, date: p.date, note: "" }));
+  const detailVisual = visualAssets.detailTrackingPanel;
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-10">
@@ -152,6 +155,16 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
               현행 게시판이라면 이 제안은 답변 한 번으로 종료됩니다. PT-Track은 이후의 검토·협의·
               의정반영·결과까지 공개해, 시민의 한 줄이 정책이 되는 과정을 끝까지 따라갑니다.
             </p>
+            <div className="mt-4 overflow-hidden rounded-xl border border-white/20">
+              <Image
+                src={detailVisual.src}
+                alt={detailVisual.alt}
+                width={detailVisual.width}
+                height={detailVisual.height}
+                sizes="(max-width: 1024px) 100vw, 320px"
+                className="h-auto w-full"
+              />
+            </div>
           </section>
         </div>
       </div>

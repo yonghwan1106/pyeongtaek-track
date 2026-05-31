@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PROPOSALS, TOTAL_BACKLOG, SNAPSHOT_DATE } from "@/lib/proposals";
 import type { Field, Status } from "@/lib/proposals";
 import {
@@ -13,6 +14,7 @@ import {
   fieldHex,
   statusMeta,
 } from "@/lib/format";
+import { visualAssets } from "@/lib/visualAssets";
 import { FieldDonut, StatusDonut, StageFunnel, MonthlyTrend } from "@/components/Charts";
 import { StatusBadge, FieldBadge, StageProgress, OriginTag } from "@/components/ui";
 import { ArrowRight, FileSearch, Layers, GitBranch, Megaphone } from "lucide-react";
@@ -32,7 +34,7 @@ function Kpi({
 }) {
   return (
     <div
-      className={`card p-5 ${highlight ? "ring-2 ring-brand-500/30" : ""}`}
+      className={`card min-w-0 p-5 ${highlight ? "ring-2 ring-brand-500/30" : ""}`}
     >
       <p className="text-[13px] font-semibold text-slate-500">{label}</p>
       <p className="mt-1.5 flex items-baseline gap-1">
@@ -72,45 +74,59 @@ export default function Home() {
   const rate = reflectionRate();
   const recent = [...PROPOSALS].slice(0, 6);
   const issues = repeatedIssues();
+  const hero = visualAssets.heroPolicyFlow;
+  const beforeAfter = visualAssets.beforeAfterBoard;
+  const lifecycle = visualAssets.lifecycle7Steps;
+  const issueMap = visualAssets.pyeongtaekIssueMap;
 
   return (
     <div>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-brand-100 bg-gradient-to-b from-brand-50/80 via-white to-[var(--bg)]">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-brand-300/20 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:py-20">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-600 ring-1 ring-brand-200">
+      <section className="relative overflow-hidden border-b border-brand-900 bg-ink text-white">
+        <Image
+          src={hero.src}
+          alt={hero.alt}
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(29,26,46,0.96)_0%,rgba(39,30,72,0.86)_36%,rgba(39,30,72,0.44)_66%,rgba(29,26,46,0.16)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/70 to-transparent" />
+        <div className="relative mx-auto flex min-h-[560px] max-w-6xl items-center px-5 py-14 sm:min-h-[640px] sm:py-20">
+          <div className="max-w-3xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-bold text-brand-50 ring-1 ring-white/25 backdrop-blur">
             2026 평택시의회 정책 아이디어 공모 · 분야 ① 의정·시정 발전
           </span>
-          <h1 className="mt-5 max-w-3xl text-3xl font-black leading-[1.2] tracking-tight text-brand-900 sm:text-[2.7rem]">
+          <h1 className="mt-5 max-w-[calc(100vw-40px)] text-[1.9rem] font-black leading-[1.22] tracking-tight text-white sm:text-[2.7rem]">
             답변으로 끝나는 민원에서,
             <br />
-            <span className="bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent">
-              정책으로 이어지는 제안
+            <span className="text-accent-300">
+              정책으로 이어지는 <br className="sm:hidden" />
+              제안으로
             </span>
-            으로
           </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-            평택시의회 ‘의회에 바란다’에 쌓인 <b className="text-brand-700">{won(TOTAL_BACKLOG)}건</b>의
+          <p className="mt-5 max-w-[calc(100vw-40px)] text-[15px] leading-relaxed text-brand-50/90 sm:max-w-2xl sm:text-base">
+            평택시의회 ‘의회에 바란다’에 쌓인 <b className="text-white">{won(TOTAL_BACKLOG)}건</b>의
             시민 목소리는 대부분 단순 답변으로 끝나고 사라집니다. <b>PT-Track</b>은 이 목소리를
             분야·지역·유형으로 분류하고, 처리단계를 공개하며, 조례·예산·행정사무감사 등{" "}
-            <b className="text-brand-700">의정활동에 어떻게 반영됐는지</b> 추적·공개하는 평택형
+            <b className="text-accent-300">의정활동에 어떻게 반영됐는지</b> 추적·공개하는 평택형
             의정반영 대시보드입니다.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/proposals"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-bold text-ink shadow-lg shadow-accent-500/25 transition hover:bg-accent-400"
             >
               제안 추적 살펴보기 <ArrowRight size={16} />
             </Link>
             <Link
               href="/report"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-700 ring-1 ring-brand-200 transition hover:bg-brand-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/12 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/18"
             >
               분기 정책보고서 보기
             </Link>
+          </div>
           </div>
         </div>
       </section>
@@ -131,7 +147,17 @@ export default function Home() {
         </div>
 
         {/* 핵심 메시지: 현행 vs 개선 */}
-        <section className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
+          <Image
+            src={beforeAfter.src}
+            alt={beforeAfter.alt}
+            width={beforeAfter.width}
+            height={beforeAfter.height}
+            sizes="(max-width: 1024px) 100vw, 1152px"
+            className="h-auto w-full"
+          />
+        </div>
+        <section className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="card overflow-hidden">
             <div className="border-b border-slate-100 bg-slate-50/70 px-5 py-3">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400">현행 구조</p>
@@ -218,6 +244,16 @@ export default function Home() {
         {/* 반복현안 + 최근 제안 */}
         <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
           <Panel title="반복현안 클러스터" desc="동일 주제가 반복 제기되는 핵심 의제">
+            <div className="mb-4 overflow-hidden rounded-xl border border-slate-100">
+              <Image
+                src={issueMap.src}
+                alt={issueMap.alt}
+                width={issueMap.width}
+                height={issueMap.height}
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="h-auto w-full"
+              />
+            </div>
             <ul className="space-y-2.5">
               {issues.map((it, i) => (
                 <li key={it.name} className="flex items-center gap-3">
@@ -271,6 +307,16 @@ export default function Home() {
             <h2 className="text-xl font-extrabold tracking-tight text-brand-900 sm:text-2xl">
               운영 모델 4단계
             </h2>
+          </div>
+          <div className="mb-5 overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
+            <Image
+              src={lifecycle.src}
+              alt={lifecycle.alt}
+              width={lifecycle.width}
+              height={lifecycle.height}
+              sizes="(max-width: 1024px) 100vw, 1152px"
+              className="h-auto w-full"
+            />
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[

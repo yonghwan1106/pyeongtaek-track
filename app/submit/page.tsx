@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FIELDS, REGIONS } from "@/lib/proposals";
 import type { Field, Region } from "@/lib/proposals";
+import { visualAssets } from "@/lib/visualAssets";
 import { CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 
 const TYPES = [
@@ -70,6 +72,7 @@ export default function SubmitPage() {
 
   const ready = field && region && type && title.trim().length > 3;
   const committee = field ? COMMITTEE[field] ?? "소관 상임위원회" : "소관 상임위원회";
+  const submitVisual = visualAssets.submitClassificationPreview;
 
   if (done) {
     return (
@@ -121,8 +124,8 @@ export default function SubmitPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10">
-      <div className="mb-7">
+    <div className="mx-auto max-w-6xl px-5 py-10">
+      <div className="mb-7 max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-wider text-brand-400">Submit</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-brand-900 sm:text-3xl">시민 제안하기</h1>
         <p className="mt-1.5 text-sm text-slate-500">
@@ -131,16 +134,28 @@ export default function SubmitPage() {
         </p>
       </div>
 
-      <div className="card space-y-6 p-6">
-        <Field label="정책 분야" required>
-          <div className="flex flex-wrap gap-1.5">
-            {FIELDS.map((f) => (
-              <Pill key={f} active={field === f} onClick={() => setField(f)}>
-                {f}
-              </Pill>
-            ))}
-          </div>
-        </Field>
+      <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm lg:sticky lg:top-24">
+          <Image
+            src={submitVisual.src}
+            alt={submitVisual.alt}
+            width={submitVisual.width}
+            height={submitVisual.height}
+            sizes="(max-width: 1024px) 100vw, 430px"
+            className="h-auto w-full"
+          />
+        </div>
+
+        <div className="card space-y-6 p-6">
+          <Field label="정책 분야" required>
+            <div className="flex flex-wrap gap-1.5">
+              {FIELDS.map((f) => (
+                <Pill key={f} active={field === f} onClick={() => setField(f)}>
+                  {f}
+                </Pill>
+              ))}
+            </div>
+          </Field>
 
         <Field label="지역" required>
           <div className="flex flex-wrap gap-1.5">
@@ -225,9 +240,10 @@ export default function SubmitPage() {
         >
           {ready ? "제안 분류·등록 (데모)" : "분야·지역·유형·제목을 입력하세요"}
         </button>
-        <p className="text-center text-[12px] text-slate-400">
-          시연용 데모입니다. 실제 접수는 평택시의회 ‘의회에 바란다’에서 이루어집니다.
-        </p>
+          <p className="text-center text-[12px] text-slate-400">
+            시연용 데모입니다. 실제 접수는 평택시의회 ‘의회에 바란다’에서 이루어집니다.
+          </p>
+        </div>
       </div>
     </div>
   );
