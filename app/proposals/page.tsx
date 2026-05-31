@@ -2,8 +2,10 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PROPOSALS, FIELDS, REGIONS } from "@/lib/proposals";
 import type { Field, Region, Status } from "@/lib/proposals";
+import { visualAssets } from "@/lib/visualAssets";
 import { FieldBadge, StatusBadge, StageProgress, LinkChip, OriginTag } from "@/components/ui";
 import { Search } from "lucide-react";
 
@@ -59,16 +61,29 @@ export default function ProposalsPage() {
     setStatus(null);
     setQ("");
   };
+  const explorationVisual = visualAssets.pyeongtaekIssueMap;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <div className="mb-7">
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-400">Explore</p>
-        <h1 className="text-2xl font-extrabold tracking-tight text-brand-900 sm:text-3xl">제안 탐색</h1>
-        <p className="mt-1.5 text-sm text-slate-500">
-          분야·지역·처리결과로 시민 제안을 탐색하세요. 각 제안은 분류와 처리단계, 의정활동 연계
-          정보를 갖습니다.
-        </p>
+      <div className="mb-7 grid gap-5 lg:grid-cols-[1fr_420px] lg:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-400">Explore</p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-brand-900 sm:text-3xl">제안 탐색</h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-slate-500">
+            분야·지역·처리결과로 시민 제안을 탐색하세요. 각 제안은 분류와 처리단계, 의정활동 연계
+            정보를 갖습니다.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
+          <Image
+            src={explorationVisual.src}
+            alt={explorationVisual.alt}
+            width={explorationVisual.width}
+            height={explorationVisual.height}
+            sizes="(max-width: 1024px) 100vw, 420px"
+            className="h-auto w-full"
+          />
+        </div>
       </div>
 
       {/* 필터 패널 */}
